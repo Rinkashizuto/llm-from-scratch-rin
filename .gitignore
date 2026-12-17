@@ -8,7 +8,7 @@ venv/
 
 # Datsets file
 *.txt
-datasets/data
+datasets/
 
 .env 
 
