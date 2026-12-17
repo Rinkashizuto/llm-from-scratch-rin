@@ -1,0 +1,17 @@
+# Python Cache
+__pycache__/
+*.pyc
+
+# Virtual Env
+venv/
+.venv/
+
+# Datsets file
+*.txt
+datasets/data
+
+.env 
+
+*.pth
+*.pt 
+*.safetensors
