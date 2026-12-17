@@ -26,12 +26,12 @@ class SelfAttention(nn.Module):
         queries = queries.view(batch_size,num_tokens,self.num_heads,self.head_dim)
         values = values.view(batch_size,num_tokens,self.num_heads,self.head_dim)
 
-        keys = key.transpose(1,2)
+        keys = keys.transpose(1,2)
         queries = queries.transpose(1,2)
         values = values.transpose(1,2)
 
         attention_scores = queries @ keys.transpose(2,3)
-        mask_bool = self.mask_bool()[:num_tokens, :num_tokens]
+        mask_bool = self.mask[:num_tokens, :num_tokens].bool()
 
         attention_scores.masked_fill_(mask_bool, -torch.inf)
 
@@ -40,7 +40,7 @@ class SelfAttention(nn.Module):
 
         context_vector = (attention_weights @ values).transpose(1,2)
 
-        context_vector = context_vector.contigous().view(b,num_tokens, self.d_out)
+        context_vector = context_vector.contiguous().view(batch_size,num_tokens, self.d_out)
 
         context_vector = self.out_proj(context_vector)
 
