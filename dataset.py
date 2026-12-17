@@ -1,20 +1,4 @@
-import tiktoken
-import torch
 from torch.utils.data import Dataset, DataLoader
-
-
-datasets_dir = {
-"test":"datasets/test.txt",
-"train":"datasets/train.txt",
-"validation":"datasets/validation.txt"}
-
-with open(datasets_dir["test"], "r", encoding="utf-8") as f:
-    raw_txt = f.read()
-
-tokenizer = tiktoken.get_encoding("gpt2")
-
-input_dim = 50257
-output_dim = 256
 
 class GPTDataset(DataSet):
     def __init__(self, raw_txt, tokenizer, max_length, stride):
@@ -35,9 +19,9 @@ class GPTDataset(DataSet):
     def __getitem__(self, idx):
         return self.input_ids(idx), self.target_ids(idx)
 
-def dataLoader(txt, batch_size=4, max_length=256, stride=128,
+def create_dataloader(txt, batch_size=4, max_length=256, stride=128,
                 shuffle=True, drop_last=True, num_workers=0):
-    dataset = GPTDataset(raw_txt, tokenizer, max_length, stride)
+    dataset = GPTDataset(txt, tokenizer, max_length, stride)
 
     dataloader = DataLoader{
         dataset, batch_size=batch_size,
