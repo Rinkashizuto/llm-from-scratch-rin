@@ -10,6 +10,9 @@ datasets_dir = {
 with open(datasets_dir["test"], "r", encoding="utf-8") as f:
     raw_txt = f.read()
 
+
+total_char = 1289979
+total_tokens = 284614
 input_dim = 50257
 output_dim = 256
 max_length = 4
