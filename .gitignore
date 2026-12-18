@@ -15,3 +15,6 @@ datasets/
 *.pth
 *.pt 
 *.safetensors
+
+# Downloaded official GPT-2 files
+gpt2/
